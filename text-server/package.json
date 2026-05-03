@@ -1,0 +1,15 @@
+{
+  "name": "raydar-text-server",
+  "version": "1.0.0",
+  "description": "Puppeteer HTML→PNG renderer with Google Fonts (TC) for n8n text overlays",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "puppeteer": "^24.41.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

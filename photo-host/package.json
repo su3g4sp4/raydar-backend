@@ -1,0 +1,12 @@
+{
+  "name": "raydar-photo-host",
+  "version": "1.0.0",
+  "description": "Ephemeral photo hosting for n8n image source",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

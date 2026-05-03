@@ -1,0 +1,16 @@
+{
+  "name": "raydar-scraper",
+  "version": "1.0.0",
+  "description": "Taobao/Tmall scraper with Puppeteer + cookies (cloud-ready)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "puppeteer": "^24.41.0",
+    "sharp": "^0.34.5"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

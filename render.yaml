@@ -1,0 +1,62 @@
+services:
+  - type: web
+    name: raydar-photo-host
+    runtime: docker
+    region: singapore
+    plan: free
+    rootDir: photo-host
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: 3003
+
+  - type: web
+    name: raydar-scraper
+    runtime: docker
+    region: singapore
+    plan: free
+    rootDir: scraper
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: 3002
+      - key: TAOBAO_COOKIES_JSON
+        sync: false
+
+  - type: web
+    name: raydar-text-server
+    runtime: docker
+    region: singapore
+    plan: free
+    rootDir: text-server
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: 3001
+
+  - type: web
+    name: raydar-n8n
+    runtime: image
+    image:
+      url: docker.n8n.io/n8nio/n8n:latest
+    region: singapore
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: PORT
+        value: 5678
+      - key: N8N_PROTOCOL
+        value: https
+      - key: N8N_PORT
+        value: 5678
+      - key: GENERIC_TIMEZONE
+        value: Asia/Taipei
+      - key: N8N_RUNNERS_ENABLED
+        value: "true"
+      - key: WEBHOOK_URL
+        sync: false
+      - key: N8N_HOST
+        sync: false
